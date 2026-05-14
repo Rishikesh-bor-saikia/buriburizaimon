@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Monochrome base */
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+}
+
+.section {
+  @apply opacity-0 translate-y-3 transition-all duration-700 ease-out;
+}
+
+.section.in-view {
+  @apply opacity-100 translate-y-0;
+}
+
+.container-narrow {
+  @apply w-full px-6 md:px-12 lg:px-16;
+}
+
+a {
+  @apply underline decoration-ink/30 underline-offset-4 hover:decoration-ink;
+}
+
+/* Prevent content from hiding under sticky nav on anchor jump */
+section {
+  scroll-margin-top: 84px;
+}
